@@ -53,6 +53,7 @@ archives:
     files:
       - README.md
       - LICENSE
+      - NOTICE
       - CLAUDE_DESKTOP_SETUP.md
       - CONTRIBUTING.md
     name_template: >-
@@ -224,6 +225,7 @@ release:
     **Full Changelog**: https://github.com/bluefunda/abaper-mcp/compare/{{ .PreviousTag }}...{{ .Tag }}
   extra_files:
     - glob: ./LICENSE
+    - glob: ./NOTICE
     - glob: ./CLAUDE_DESKTOP_SETUP.md
 
 # Linux packages
