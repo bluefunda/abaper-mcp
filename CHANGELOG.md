@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/bluefunda/abaper-mcp/compare/v0.13.0...v0.14.0) (2026-12-10)
+
+
+### Features
+
+* one-line installer for Claude Code (abaper + abaper-mcp) ([#89](https://github.com/bluefunda/abaper-mcp/issues/89)) ([9b66efc](https://github.com/bluefunda/abaper-mcp/commit/9b66efce9cd7c5de14a51d48f28c3c6cb8267f97))
+
 ## [0.13.0](https://github.com/bluefunda/abaper-mcp/compare/v0.12.0...v0.13.0) (2026-11-23)
 
 
