@@ -9,7 +9,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for SAP
 ## How it works
 
 ```
-AI assistant (Claude Desktop / Cursor / Windsurf)
+AI assistant (Claude Code / Claude Desktop / Cursor / Windsurf)
   → MCP protocol (stdio or HTTP/SSE)
     → abaper-mcp  ← this repo
       → abaper REST API
@@ -18,7 +18,44 @@ AI assistant (Claude Desktop / Cursor / Windsurf)
 
 `abaper-mcp` does not connect to SAP directly. All ADT calls are delegated to an `abaper` backend instance; configure its URL via `ABAPER_BACKEND_URL`.
 
+## Quick start: Claude Code
+
+One command installs the [abaper](https://github.com/bluefunda/bluefunda-ai/tree/main/abaper) CLI (the ADT
+backend) and abaper-mcp, and registers them with [Claude Code](https://claude.com/claude-code) (macOS, Linux, WSL):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/bluefunda/abaper-mcp/main/install-claude-code.sh | sh
+abaper system add --host https://my-sap:44300 -u USER -p PASS   # once, if you have no SAP system yet
+```
+
+Start Claude Code and run `/mcp`: the `abaper` server should be connected.
+
+The script installs `abaper-mcp-local`, a launcher that Claude Code starts over stdio. It starts
+`abaper serve --allow-static-sap` on `127.0.0.1:18080` with your active SAP system (unless a backend is already
+running there), runs abaper-mcp against it, and stops the backend when Claude Code exits. The backend log is
+`~/.abaper/abaper-mcp-serve.log`.
+
+| Variable | Used by | Description |
+|----------|---------|-------------|
+| `ABAPER_INSTALL_DIR` | installer | Install directory (default: `/usr/local/bin` if writable, else `~/.local/bin`) |
+| `ABAPER_MCP_VERSION` | installer | abaper-mcp version, e.g. `0.13.0` (default: latest release) |
+| `ABAPER_MCP_NAME` / `ABAPER_MCP_SCOPE` | installer | Claude Code server name (default `abaper`) and scope (default `user`) |
+| `ABAPER_SYSTEM` | launcher | SAP system name or ID (default: the active `abaper system`) |
+| `ABAPER_LOCAL_PORT` | launcher | Backend port (default `18080`) |
+
+Set launcher variables at registration, e.g. `claude mcp add --env ABAPER_SYSTEM=DEV abaper -- abaper-mcp-local`.
+
+To wire it up by hand instead, run a backend yourself and point abaper-mcp at it:
+
+```bash
+abaper serve --allow-static-sap --port 8080
+claude mcp add --env ABAPER_BACKEND_URL=http://localhost:8080 abaper -- abaper-mcp
+```
+
 ## Installation
+
+Download a binary (macOS, Linux, Windows; `.deb`, `.rpm`, `.apk`) from
+[Releases](https://github.com/bluefunda/abaper-mcp/releases), or:
 
 ```bash
 go install github.com/bluefunda/abaper-mcp@latest
