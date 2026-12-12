@@ -8,7 +8,7 @@ on:
 
 jobs:
   ci:
-    uses: bluefunda/release-foundry/.github/workflows/go-ci.yml@main
+    uses: bluefunda/.github/.github/workflows/go-ci.yml@main
     with:
       go-version: '1.26'
       goprivate: github.com/bluefunda/*
