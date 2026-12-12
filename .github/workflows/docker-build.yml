@@ -11,7 +11,7 @@ on:
 
 jobs:
   deploy:
-    uses: bluefunda/release-foundry/.github/workflows/docker-deploy.yml@main
+    uses: bluefunda/.github/.github/workflows/docker-deploy.yml@main
     with:
       tag: ${{ inputs.tag || 'latest' }}
     secrets:
