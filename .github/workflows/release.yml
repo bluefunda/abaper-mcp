@@ -6,14 +6,16 @@ on:
 
 jobs:
   release:
-    uses: bluefunda/release-foundry/.github/workflows/release-please.yml@main
+    uses: bluefunda/.github/.github/workflows/release-please.yml@main
+    with:
+      auto-merge: true
     secrets:
       GH_PAT: ${{ secrets.GH_PAT }}
 
   deploy:
     needs: release
     if: ${{ needs.release.outputs.release_created }}
-    uses: bluefunda/release-foundry/.github/workflows/docker-deploy.yml@main
+    uses: bluefunda/.github/.github/workflows/docker-deploy.yml@main
     with:
       tag: ${{ needs.release.outputs.tag_name }}
     secrets:
@@ -22,7 +24,7 @@ jobs:
   release-notes:
     needs: [release]
     if: ${{ needs.release.outputs.release_created }}
-    uses: bluefunda/release-foundry/.github/workflows/github-release-notes.yml@main
+    uses: bluefunda/.github/.github/workflows/github-release-notes.yml@main
     with:
       tag: ${{ needs.release.outputs.tag_name }}
     secrets:
@@ -34,8 +36,9 @@ jobs:
     permissions:
       contents: write # upload GoReleaser archives/checksums to the GitHub release
       id-token: write # mint the OIDC token for cosign keyless signing
-    uses: bluefunda/release-foundry/.github/workflows/go-binary-release.yml@main
+    uses: bluefunda/.github/.github/workflows/go-binary-release.yml@main
     with:
+      goreleaser-runner: macos-latest
       tag: ${{ needs.release.outputs.tag_name }}
     secrets:
       GH_PAT: ${{ secrets.GH_PAT }}
